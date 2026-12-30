@@ -21,3 +21,4 @@ The checkout had no commits. The original UCI documentation and profile show a f
 2. Native 14-feature extractor and aligned 1 Hz path implemented. Two pytest checks passed including FFT energy and group isolation. Training plots generated.
 3. CPU fits completed. Frozen choices before final testing are prior baseline, depth 8 forest, depth 4 XGBoost (service default by validation macro F1), CNN epoch 34 and GRU epoch 32. Compare all five. Use no test-driven changes.
 4. Evaluated the frozen systems on 24 test settings. Stored class metrics, confusion matrices and grouped bootstrap ranges. Validation challenges and XGBoost TreeSHAP completed.
+5. ONNX parity passed on 32 cycles. Local HTTP replay passed for validation rows 303–305. Nine tests passed including malformed inputs and training-only normalization.
