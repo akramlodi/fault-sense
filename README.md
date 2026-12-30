@@ -4,7 +4,7 @@ Classify cooler efficiency, valve switching, pump leakage and accumulator pressu
 
 **Condition-monitoring research prototype. Unsuitable for safety-critical diagnosis or automatic control.** Performance was measured on one stationary test rig. The models classify existing conditions and provide no remaining-life forecast.
 
-[Experimental report](docs/REPORT.md) · [Class metrics](docs/metrics.json) · [Run records](docs/experiments.json) · [Roadmap](ROADMAP.md)
+[Experimental report](docs/REPORT.md) · [Class metrics](docs/metrics.json) · [Run records](docs/experiments.json)
 
 ## Results at a glance
 
