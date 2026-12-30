@@ -19,3 +19,4 @@ The checkout had no commits. The original UCI documentation and profile show a f
 
 1. Verified archive SHA-256 and 17 matrices. Split 1,628 / 298 / 279 with all grades present and 96 / 24 / 24 distinct settings.
 2. Native 14-feature extractor and aligned 1 Hz path implemented. Two pytest checks passed including FFT energy and group isolation. Training plots generated.
+3. CPU fits completed. Frozen choices before final testing are prior baseline, depth 8 forest, depth 4 XGBoost (service default by validation macro F1), CNN epoch 34 and GRU epoch 32. Compare all five. Use no test-driven changes.

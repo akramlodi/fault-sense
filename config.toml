@@ -1,0 +1,14 @@
+seed = 447
+models = ["dummy","forest","xgb","cnn","gru"]
+depths = [4, 8]
+trees = 80
+epochs = 35
+patience = 7
+batch = 64
+lr = 0.003
+dropout = 0.15
+device = "auto"
+threads = 2
+repeats = 3
+noise = 0.05
+missing = 0.05
