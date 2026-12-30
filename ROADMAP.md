@@ -14,3 +14,8 @@ Target budget 7–10 focused days on a 16 GB Apple Silicon laptop. Each stage ha
 ## Design record
 
 The checkout had no commits. The original UCI documentation and profile show a fixed load program with cooler regimes ordered in long runs. A chronological tail lacks cooler coverage. Group repeated four-condition settings together even when separated in time. Select splits by label coverage and balance alone. This estimates transfer to unseen combinations on one rig. Thermal history and adjacent groups remain correlated. Keep the transition flag for analysis only. Fit transforms on train, choose by equal-weight component macro F1 on validation, evaluate fixed checkpoints on test once. Use CPU as portable reference and allow MPS for temporal fits. Keep data and fitted weights local.
+
+## Execution log
+
+1. Verified archive SHA-256 and 17 matrices. Split 1,628 / 298 / 279 with all grades present and 96 / 24 / 24 distinct settings.
+2. Native 14-feature extractor and aligned 1 Hz path implemented. Two pytest checks passed including FFT energy and group isolation. Training plots generated.
