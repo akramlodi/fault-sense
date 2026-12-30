@@ -27,3 +27,28 @@ def test_signal():
     x = features(raw)
     assert np.isfinite(x).all()
     np.testing.assert_allclose(x[:1], features({s: v[:1] for s, v in raw.items()}))
+
+
+def test_profile_rejects_unknown_grades():
+    import pytest
+
+    from faultsense.data import encode
+
+    profile = np.tile([100, 100, 0, 130, 0], (2205, 1))
+    assert not encode(profile).any()
+    for col in range(5):
+        invalid = profile.copy()
+        invalid[11, col] = -1
+        with pytest.raises(ValueError):
+            encode(invalid)
+
+
+def test_bad_archive_is_rejected(tmp_path, monkeypatch):
+    import pytest
+
+    from faultsense import data
+
+    monkeypatch.setattr(data, "DATA", tmp_path)
+    (tmp_path / "uci.zip").write_bytes(b"broken")
+    with pytest.raises(ValueError, match="archive"):
+        data.prepare()

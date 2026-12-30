@@ -58,7 +58,8 @@ def classical(name, x, y, c, depth):
     return Bundle(name, heads)
 
 
-def temporal(name, x, y, v, target, c, device):
+def temporal(name, x, y, v, target, c, device, directory=None):
+    directory = directory or OUT
     torch.manual_seed(c["seed"])
     mean = x.mean((0, 2), keepdims=True)
     scale = x.std((0, 2), keepdims=True).clip(1e-6)
@@ -94,11 +95,11 @@ def temporal(name, x, y, v, target, c, device):
             )
         history.append(score(target, pred))
         if np.argmax(history) == epoch:
-            torch.save(net.state_dict(), OUT / f"{name}.pt")
+            torch.save(net.state_dict(), directory / f"{name}.pt")
         elif epoch - np.argmax(history) >= c["patience"]:
             break
     net.cpu().load_state_dict(
-        torch.load(OUT / f"{name}.pt", map_location="cpu", weights_only=True)
+        torch.load(directory / f"{name}.pt", map_location="cpu", weights_only=True)
     )
     return Bundle(name, net, mean, scale), history
 

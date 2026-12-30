@@ -1,6 +1,8 @@
+import asyncio
+
+import httpx
 import numpy as np
 import pytest
-from fastapi.testclient import TestClient
 
 from faultsense import api
 from faultsense.data import LEVELS, RATES
@@ -55,20 +57,31 @@ def test_api(raw, monkeypatch):
     monkeypatch.setattr(api, "restore", stub)
     monkeypatch.setenv("FAULTSENSE_MODEL", "cnn")
     sensors = {s: v[0].tolist() for s, v in raw.items()}
-    with TestClient(api.app) as client:
-        assert client.get("/health").json()["status"] == "ok"
-        assert client.post("/predict", content="{").status_code == 422
-        for bad in [
-            {},
-            {**sensors, "extra": []},
-            {**sensors, "VS1": [0]},
-            {**sensors, "VS1": ["0"] * 60},
-        ]:
-            assert client.post("/predict", json={"sensors": bad}).status_code == 422
-        result = client.post("/predict", json={"sensors": sensors}).json()
-        for name, levels in LEVELS.items():
-            p = result["components"][name]
-            assert p["condition"] in levels and 0 <= p["confidence"] <= 1
+
+    async def exercise():
+        async with (
+            api.lifespan(api.app),
+            httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=api.app), base_url="http://test"
+            ) as client,
+        ):
+            assert (await client.get("/health")).json()["status"] == "ok"
+            assert (await client.post("/predict", content="{")).status_code == 422
+            for bad in [
+                {},
+                {**sensors, "extra": []},
+                {**sensors, "VS1": [0]},
+                {**sensors, "VS1": ["0"] * 60},
+            ]:
+                assert (
+                    await client.post("/predict", json={"sensors": bad})
+                ).status_code == 422
+            result = (await client.post("/predict", json={"sensors": sensors})).json()
+            for name, levels in LEVELS.items():
+                p = result["components"][name]
+                assert p["condition"] in levels and 0 <= p["confidence"] <= 1
+
+    asyncio.run(exercise())
     assert loads == ["cnn"]
 
 
